@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS PLAY — Portal de Videojuegos, Reseñas y Arcade</title>
+  <meta name="description" content="Descubre los últimos lanzamientos de videojuegos, reseñas, catálogo interactivo por género y plataforma, y juega en nuestra Zona Arcade integrada." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra de navegación principal -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Inicio NEXUS PLAY">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="2" y="6" width="28" height="20" rx="8" stroke="currentColor" stroke-width="2.2" />
+            <path d="M9 13v6M6 16h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="21" cy="14" r="1.6" fill="currentColor" />
+            <circle cx="24.5" cy="17.5" r="1.6" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">NEXUS<span class="accent">PLAY</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#noticias">Noticias</a>
+        <a href="#lanzamientos">Lanzamientos</a>
+        <a href="#arcade">Zona Arcade</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+          </svg>
+          <input type="search" id="searchInput" placeholder="Buscar juegos o estudios..." aria-label="Buscar videojuegos" />
+        </div>
+
+        <button class="icon-btn" id="wishlistToggleBtn" type="button" aria-label="Abrir lista de deseos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 21s-7-4.35-9.33-8.36C.8 9.45 2.4 5.5 6.3 5.08c2.2-.24 4.18.88 5.7 2.62 1.52-1.74 3.5-2.86 5.7-2.62 3.9.42 5.5 4.37 3.63 7.56C19 16.65 12 21 12 21Z" />
+          </svg>
+          <span class="badge-count" id="wishlistCount">0</span>
+        </button>
+
+        <button class="menu-toggle" id="mobileMenuBtn" type="button" aria-label="Abrir menú móvil" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileMenu">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#noticias">Noticias</a>
+      <a href="#lanzamientos">Lanzamientos</a>
+      <a href="#arcade">Zona Arcade</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Principal -->
+    <section class="hero">
+      <div class="hero-media">
+        <img src="assets/hero-eclipse.jpg" alt="Arte principal de Eclipse Protocol en una metrópolis futurista" class="hero-img" onerror="this.style.display='none'" />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-badges">
+          <span class="pill pill-hot">Juego del Mes</span>
+          <span class="pill pill-score">95 / 100 Metacritic</span>
+          <span class="pill pill-platform">PC · PS5 · Xbox Series X|S</span>
+        </div>
+
+        <h1 class="hero-title">ECLIPSE <span class="gradient-text">PROTOCOL</span></h1>
+        <p class="hero-subtitle">
+          Sumérgete en Neo-Veridia, una megaciudad vertical bajo lluvia eterna donde cada implante cibernético altera tu estilo de combate, tus alianzas y el destino de la red neuronal.
+        </p>
+
+        <div class="hero-cta">
+          <button class="btn btn-primary" type="button" id="heroDetailBtn">
+            Ver Ficha Completa
+          </button>
+          <button class="btn btn-secondary" type="button" id="heroWishlistBtn">
+            + Añadir a Favoritos
+          </button>
+          <a href="#arcade" class="btn btn-ghost">
+            Probar Mini-Juego Arcade
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-value">42+</span>
+            <span class="stat-label">Horas de campaña</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">120 FPS</span>
+            <span class="stat-label">Modo rendimiento</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">Co-op</span>
+            <span class="stat-label">Hasta 3 jugadores</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo Interactivo -->
+    <section class="section" id="catalogo">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Explora el Universo Gamer</span>
+            <h2>Catálogo de Videojuegos</h2>
+          </div>
+
+          <div class="sort-control">
+            <label for="sortSelect">Ordenar por:</label>
+            <select id="sortSelect">
+              <option value="featured">Destacados</option>
+              <option value="rating">Mejor valorados</option>
+              <option value="price-asc">Precio: menor a mayor</option>
+              <option value="price-desc">Precio: mayor a menor</option>
+              <option value="year">Más recientes</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filters-bar" role="tablist" aria-label="Filtrar por género">
+          <button class="filter-chip active" data-genre="Todos" type="button">Todos</button>
+          <button class="filter-chip" data-genre="Acción RPG" type="button">Acción RPG</button>
+          <button class="filter-chip" data-genre="Carreras" type="button">Carreras</button>
+          <button class="filter-chip" data-genre="Estrategia" type="button">Estrategia</button>
+          <button class="filter-chip" data-genre="Indie" type="button">Indie</button>
+          <button class="filter-chip" data-genre="Aventura" type="button">Aventura</button>
+        </div>
+
+        <div class="platform-bar">
+          <span class="platform-label">Plataforma:</span>
+          <button class="platform-chip active" data-platform="Todas" type="button">Todas</button>
+          <button class="platform-chip" data-platform="PC" type="button">PC</button>
+          <button class="platform-chip" data-platform="PS5" type="button">PS5</button>
+          <button class="platform-chip" data-platform="Xbox" type="button">Xbox</button>
+          <button class="platform-chip" data-platform="Switch" type="button">Switch</button>
+        </div>
+
+        <div class="games-grid" id="gamesGrid">
+          <!-- Renderizado dinámico desde app.js -->
+        </div>
+
+        <div class="empty-state hidden" id="emptyState">
+          <p>No encontramos videojuegos con los filtros seleccionados.</p>
+          <button class="btn btn-secondary" id="resetFiltersBtn" type="button">Restablecer filtros</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Noticias y Reseñas -->
+    <section class="section section-alt" id="noticias">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Actualidad y Análisis</span>
+            <h2>Últimas Noticias y Reseñas</h2>
+          </div>
+        </div>
+
+        <div class="news-grid" id="newsGrid">
+          <!-- Renderizado dinámico -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Calendario de Próximos Lanzamientos -->
+    <section class="section" id="lanzamientos">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Radar 2026–2027</span>
+            <h2>Próximos Lanzamientos</h2>
+          </div>
+        </div>
+
+        <div class="releases-list" id="releasesList">
+          <!-- Renderizado dinámico -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Zona Arcade Interactiva -->
+    <section class="section section-alt" id="arcade">
+      <div class="container">
+        <div class="arcade-wrapper">
+          <div class="arcade-info">
+            <span class="eyebrow">Minijuego HTML5 Integrado</span>
+            <h2>Zona Arcade: <span class="gradient-text">Neon Dodger</span></h2>
+            <p>
+              Esquiva los fragmentos corruptos del ciberespacio y recoge núcleos de energía para multiplicar tu puntuación. Usa las flechas <strong>← →</strong>, las teclas <strong>A / D</strong> o los botones táctiles.
+            </p>
+
+            <div class="arcade-hud">
+              <div class="hud-box">
+                <span class="hud-label">Puntuación</span>
+                <span class="hud-val" id="arcadeScore">0</span>
+              </div>
+              <div class="hud-box">
+                <span class="hud-label">Récord</span>
+                <span class="hud-val" id="arcadeBest">0</span>
+              </div>
+              <div class="hud-box">
+                <span class="hud-label">Nivel</span>
+                <span class="hud-val" id="arcadeLevel">1</span>
+              </div>
+            </div>
+
+            <div class="arcade-controls">
+              <button class="btn btn-primary" id="startArcadeBtn" type="button">Iniciar Partida</button>
+              <div class="touch-controls">
+                <button class="btn btn-secondary" id="moveLeftBtn" type="button" aria-label="Mover izquierda">◀ Izquierda</button>
+                <button class="btn btn-secondary" id="moveRightBtn" type="button" aria-label="Mover derecha">Derecha ▶</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="arcade-screen-frame">
+            <canvas id="arcadeCanvas" width="480" height="340" aria-label="Lienzo del minijuego Neon Dodger"></canvas>
+            <div class="arcade-overlay" id="arcadeOverlay">
+              <p class="overlay-title" id="arcadeOverlayTitle">NEON DODGER</p>
+              <p class="overlay-sub" id="arcadeOverlaySub">Pulsa "Iniciar Partida" para jugar</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="#top" class="brand">
+          <span class="brand-text">NEXUS<span class="accent">PLAY</span></span>
+        </a>
+        <p class="footer-desc">
+          Tu portal interactivo de videojuegos, reseñas independientes, próximos lanzamientos y arcade retro-futurista.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#noticias">Noticias</a>
+        <a href="#lanzamientos">Lanzamientos</a>
+        <a href="#arcade">Zona Arcade</a>
+      </div>
+      <p class="footer-copy">© 2026 NEXUS PLAY · Prototipo interactivo de videojuegos</p>
+    </div>
+  </footer>
+
+  <!-- Modal de detalle del videojuego -->
+  <div class="modal-backdrop hidden" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Cerrar ventana">&times;</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Drawer lateral de Favoritos / Wishlist -->
+  <aside class="drawer-backdrop hidden" id="wishlistDrawer" aria-label="Lista de deseos">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3>Mi Lista de Deseos</h3>
+        <button class="modal-close" id="closeWishlistBtn" type="button" aria-label="Cerrar lista">&times;</button>
+      </div>
+      <div class="drawer-content" id="wishlistItems"></div>
+      <div class="drawer-footer">
+        <div class="drawer-total">
+          <span>Total estimado:</span>
+          <strong id="wishlistTotal">$0.00</strong>
+        </div>
+        <button class="btn btn-primary btn-full" id="clearWishlistBtn" type="button">Vaciar lista</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast de notificación -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
